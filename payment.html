@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оплата — Премиум-задачи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f6eadf;
+      --bg-soft: #fff8f1;
+      --text: #1e2330;
+      --muted: #6e7267;
+      --accent: #e9812d;
+      --accent-dark: #d46f1f;
+      --line: #e2d6c9;
+      --shadow-out: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+      --shadow-in: inset 3px 3px 8px #d8cec4, inset -3px -3px 8px #fffffa;
+    }
+    html[data-theme='dark'] {
+      --bg: #2b2621;
+      --bg-soft: #35302a;
+      --text: #f4ebe3;
+      --muted: #b5aa9e;
+      --accent: #f08a3a;
+      --accent-dark: #e9812d;
+      --line: #4a433b;
+      --shadow-out: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+      --shadow-in: inset 3px 3px 8px #1c1814, inset -3px -3px 8px #3a342e;
+    }
+    body {
+      min-height: 100vh;
+      font-family: 'Comfortaa', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .pay-card {
+      width: min(100%, 440px);
+      background: var(--bg);
+      border-radius: 24px;
+      padding: 2rem 1.85rem;
+      box-shadow: var(--shadow-out);
+    }
+    .pay-card h1 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+    .pay-card .lead {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.45;
+    }
+    .summary {
+      background: var(--bg-soft);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-in);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .summary-row span:first-child { color: var(--muted); }
+    .summary-row strong { font-weight: 700; }
+    .amount {
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: none;
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-in);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .form-group input:focus {
+      box-shadow: var(--shadow-in), 0 0 0 2px rgba(233, 129, 45, 0.25);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 0.7rem;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.45rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-pay {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 4px 4px 12px rgba(233, 129, 45, 0.28);
+    }
+    .btn-pay:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-pay:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
+    }
+    .btn-back {
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .btn-back:hover { color: var(--text); }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .empty a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .status {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(233, 129, 45, 0.12);
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .status.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="pay-card" id="payCard">
+    <h1>Оплата поддержки</h1>
+    <p class="lead">Проверьте данные и подтвердите оплату. После успешной оплаты откроется премиум.</p>
+
+    <div class="summary" id="summary">
+      <div class="summary-row"><span>Имя</span><strong id="sumName">—</strong></div>
+      <div class="summary-row"><span>Почта</span><strong id="sumEmail">—</strong></div>
+      <div class="summary-row"><span>Комментарий</span><strong id="sumComment">—</strong></div>
+      <div class="summary-row"><span>К оплате</span><strong class="amount" id="sumAmount">—</strong></div>
+    </div>
+
+    <form id="payForm">
+      <div class="form-group">
+        <label for="cardNumber">Номер карты</label>
+        <input id="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="ACCT-000003" maxlength="19" required>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label for="cardExpiry">Срок</label>
+          <input id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" required>
+        </div>
+        <div class="form-group">
+          <label for="cardCvc">CVC</label>
+          <input id="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="000" maxlength="4" required>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn btn-pay" id="payBtn">Оплатить</button>
+        <button type="button" class="btn btn-back" id="backBtn">Вернуться к задачам</button>
+      </div>
+      <div class="status" id="payStatus">Обрабатываем оплату…</div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+
+      const PREMIUM_KEY = 'premiumTasks_premium';
+      const ORDER_KEY = 'premiumTasks_order';
+      const payCard = document.getElementById('payCard');
+      const orderRaw = sessionStorage.getItem(ORDER_KEY);
+      let order = null;
+      try { order = orderRaw ? JSON.parse(orderRaw) : null; } catch (e) { order = null; }
+
+      if (!order || !order.amount) {
+        payCard.innerHTML = '<div class="empty"><p>Нет данных для оплаты.</p><p style="margin-top:12px"><a href="index.html">← Вернуться к задачам</a></p></div>';
+        return;
+      }
+
+      document.getElementById('sumName').textContent = order.name || '—';
+      document.getElementById('sumEmail').textContent = order.email || '—';
+      document.getElementById('sumComment').textContent = order.comment || '—';
+      document.getElementById('sumAmount').textContent = Number(order.amount).toLocaleString('ru-RU') + ' ₽';
+
+      const cardNumber = document.getElementById('cardNumber');
+      const cardExpiry = document.getElementById('cardExpiry');
+      const cardCvc = document.getElementById('cardCvc');
+      const payBtn = document.getElementById('payBtn');
+      const payStatus = document.getElementById('payStatus');
+
+      cardNumber.addEventListener('input', () => {
+        const digits = cardNumber.value.replace(/\D/g, '').slice(0, 16);
+        cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ').trim();
+      });
+      cardExpiry.addEventListener('input', () => {
+        let v = cardExpiry.value.replace(/\D/g, '').slice(0, 4);
+        if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+        cardExpiry.value = v;
+      });
+      cardCvc.addEventListener('input', () => {
+        cardCvc.value = cardCvc.value.replace(/\D/g, '').slice(0, 4);
+      });
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+
+      document.getElementById('payForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const number = cardNumber.value.replace(/\s/g, '');
+        if (number.length < 16 || cardExpiry.value.length < 5 || cardCvc.value.length < 3) {
+          payStatus.textContent = 'Проверьте данные карты';
+          payStatus.classList.add('visible');
+          return;
+        }
+        payBtn.disabled = true;
+        payStatus.textContent = 'Обрабатываем оплату…';
+        payStatus.classList.add('visible');
+        setTimeout(() => {
+          localStorage.setItem(PREMIUM_KEY, 'true');
+          sessionStorage.removeItem(ORDER_KEY);
+          payStatus.textContent = 'Оплата прошла! Открываем премиум…';
+          setTimeout(() => {
+            window.location.href = 'index.html?premium=1';
+          }, 700);
+        }, 1200);
+      });
+    })();
+  </script>
+</body>
+</html>

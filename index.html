@@ -242,10 +242,11 @@
       transition: 0.2s;
       white-space: nowrap;
     }
-    .add-task button:hover:not(:disabled) { background: #d46f1f; }
-    .add-task button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .add-task button.is-limit {
+      background: #6e7267;
+    }
+    .add-task button.is-limit:hover:not(:disabled) {
+      background: #5a5e54;
     }
 
     /* ----- СПИСОК ЗАДАЧ ----- */
@@ -1142,16 +1143,33 @@
   </div>
 </div>
 
-<!-- МОДАЛКА ПРЕМИУМ-ПРЕДЛОЖЕНИЯ -->
-<div class="modal-overlay" id="premiumModal" role="dialog" aria-modal="true" aria-labelledby="premiumModalTitle">
-  <div class="modal premium-modal">
-    <div class="premium-icon" id="premiumModalIcon">💎</div>
-    <h2 id="premiumModalTitle">Премиум-доступ</h2>
-    <p class="modal-preview" id="premiumModalText"></p>
-    <div class="premium-actions">
-      <button type="button" class="btn-premium" id="premiumConfirmBtn">Поддержать проект</button>
-      <button type="button" class="modal-cancel" id="premiumCancelBtn">Позже</button>
-    </div>
+<!-- МОДАЛКА ПОДДЕРЖКИ / ПРЕМИУМ -->
+<div class="modal-overlay auth-overlay" id="premiumModal" role="dialog" aria-modal="true" aria-labelledby="premiumModalTitle">
+  <div class="modal auth-modal" id="supportCard">
+    <h2 id="premiumModalTitle">Поддержите проект</h2>
+    <p class="subtitle" id="premiumModalText">Заполните форму, чтобы перейти к оплате и снять лимит.</p>
+    <form id="supportForm" autocomplete="on">
+      <div class="form-group">
+        <label for="supportName">Имя</label>
+        <input id="supportName" name="name" type="text" placeholder="Как к вам обращаться" required maxlength="60" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="supportEmail">Почта</label>
+        <input id="supportEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="supportAmount">Сумма поддержки (₽)</label>
+        <input id="supportAmount" name="amount" type="number" min="99" step="1" value="299" required>
+      </div>
+      <div class="form-group">
+        <label for="supportComment">Комментарий (необязательно)</label>
+        <input id="supportComment" name="comment" type="text" placeholder="Спасибо за проект!" maxlength="120">
+      </div>
+      <div class="auth-actions">
+        <button type="submit" class="btn-primary" id="premiumConfirmBtn">Оформить и перейти к оплате</button>
+        <button type="button" class="btn-ghost" id="premiumCancelBtn">Позже</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -1210,11 +1228,15 @@
   const sortBtn = document.getElementById('sortByDate');
   const donateBtn = document.getElementById('donateBtn');
   const premiumModal = document.getElementById('premiumModal');
-  const premiumModalIcon = document.getElementById('premiumModalIcon');
   const premiumModalTitle = document.getElementById('premiumModalTitle');
   const premiumModalText = document.getElementById('premiumModalText');
   const premiumConfirmBtn = document.getElementById('premiumConfirmBtn');
   const premiumCancelBtn = document.getElementById('premiumCancelBtn');
+  const supportForm = document.getElementById('supportForm');
+  const supportName = document.getElementById('supportName');
+  const supportEmail = document.getElementById('supportEmail');
+  const supportAmount = document.getElementById('supportAmount');
+  const supportComment = document.getElementById('supportComment');
   const priorityModal = document.getElementById('priorityModal');
   const priorityPreview = document.getElementById('priorityPreview');
   const priorityCancel = document.getElementById('priorityCancel');
@@ -1368,8 +1390,9 @@
 
   function updateAddButton() {
     const canAdd = premium || tasks.length < MAX_FREE_TASKS;
-    addBtn.disabled = !canAdd;
+    addBtn.disabled = false;
     addBtn.textContent = canAdd ? 'Добавить' : 'Лимит';
+    addBtn.classList.toggle('is-limit', !canAdd);
   }
 
   function updateUI() {
@@ -1741,43 +1764,34 @@
   // ============================================================
   // 7. ПРЕМИУМ / ДОНАТ
   // ============================================================
-  const PREMIUM_MESSAGES = {
+  const SUPPORT_MESSAGES = {
     delete: {
-      icon: '🔒',
-      title: 'Удаление — в премиум',
-      text: 'В бесплатной версии задачи нельзя удалять. Поддержите проект — и удаление, лимит и другие функции станут доступны.'
+      title: 'Поддержите проект',
+      text: 'Удаление доступно в премиум. Заполните форму и перейдите к оплате.'
     },
     limit: {
-      icon: '📋',
       title: 'Лимит задач',
-      text: 'Бесплатно можно хранить до 10 задач. Поддержите проект, чтобы снять ограничение и открыть премиум-возможности.'
+      text: 'Бесплатно до 10 задач. Оформите поддержку, чтобы снять ограничение.'
     },
     donate: {
-      icon: '💎',
       title: 'Поддержите проект',
-      text: 'Ваша поддержка снимает лимит задач, открывает удаление и другие премиум-функции. Спасибо, что помогаете развивать сервис!'
-    },
-    thanks: {
-      icon: '🎉',
-      title: 'Спасибо за поддержку!',
-      text: 'Лимит снят, удаление разблокировано. Приятной работы с задачами!'
+      text: 'Заполните форму — после оформления откроется страница оплаты.'
     }
   };
 
   function openPremiumModal(type) {
-    const msg = PREMIUM_MESSAGES[type] || PREMIUM_MESSAGES.donate;
-    premiumModalIcon.textContent = msg.icon;
+    const msg = SUPPORT_MESSAGES[type] || SUPPORT_MESSAGES.donate;
     premiumModalTitle.textContent = msg.title;
     premiumModalText.textContent = msg.text;
-    if (type === 'thanks') {
-      premiumConfirmBtn.style.display = 'none';
-      premiumCancelBtn.textContent = 'Отлично';
-    } else {
-      premiumConfirmBtn.style.display = '';
-      premiumConfirmBtn.textContent = 'Поддержать проект';
-      premiumCancelBtn.textContent = 'Позже';
+    supportForm.reset();
+    supportAmount.value = '299';
+    if (currentUser) {
+      supportName.value = currentUser.name || '';
+      supportEmail.value = currentUser.email || '';
     }
+    premiumModal.dataset.reason = type || 'donate';
     premiumModal.classList.add('open');
+    setTimeout(() => supportName.focus(), 50);
   }
 
   function closePremiumModal() {
@@ -1788,17 +1802,32 @@
     openPremiumModal('donate');
   }
 
-  function activatePremium() {
-    savePremium(true);
+  function goToPayment(order) {
+    sessionStorage.setItem('premiumTasks_order', JSON.stringify(order));
     closePremiumModal();
-    openPremiumModal('thanks');
+    window.location.href = 'payment.html';
   }
 
   donateBtn.addEventListener('click', openDonate);
-  premiumConfirmBtn.addEventListener('click', activatePremium);
   premiumCancelBtn.addEventListener('click', closePremiumModal);
   premiumModal.addEventListener('click', (e) => {
     if (e.target === premiumModal) closePremiumModal();
+  });
+  supportForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = supportName.value.trim();
+    const email = supportEmail.value.trim().toLowerCase();
+    const amount = Number(supportAmount.value);
+    const comment = supportComment.value.trim();
+    if (!name || !email || !amount || amount < 99) return;
+    goToPayment({
+      name,
+      email,
+      amount,
+      comment,
+      reason: premiumModal.dataset.reason || 'donate',
+      createdAt: Date.now()
+    });
   });
 
   // ============================================================
