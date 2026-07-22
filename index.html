@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -6,13 +6,13 @@
   <title>Премиум-задачи</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ----- БАЗОВЫЕ СТИЛИ ----- */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Manrope', system-ui, sans-serif;
-      background: #f0f4f8;
+      font-family: 'Comfortaa', system-ui, sans-serif;
+      background: #f6eadf;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -21,8 +21,8 @@
       transition: background 0.3s, color 0.3s;
     }
     body.dark {
-      background: #121826;
-      color: #e0e6f0;
+      background: #2b2621;
+      color: #f4ebe3;
     }
 
     /* ----- ВЕРХНЯЯ ПАНЕЛЬ ----- */
@@ -39,83 +39,102 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: #ffffff;
-      border: 1px solid #e8edf2;
-      border-radius: 60px;
-      padding: 6px 8px 6px 6px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
     }
-    body.dark .profile-panel {
-      background: #1e2538;
-      border-color: #2a334a;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    .profile-chip {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #f6eadf;
+      border-radius: 999px;
+      padding: 6px 14px 6px 6px;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
     }
+    body.dark .profile-chip {
+      background: #2b2621;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+    }
+    .profile-chip.visible { display: flex; }
     .profile-avatar {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: #4a7cf7;
-      color: #fff;
+      background: #f6eadf;
+      color: #1e2330;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       flex-shrink: 0;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      font-family: inherit;
+      transition: transform 0.2s ease;
     }
-    .profile-info {
-      display: none;
-      flex-direction: column;
-      line-height: 1.2;
-      padding-right: 4px;
-      max-width: 140px;
+    .profile-avatar:hover { transform: scale(1.05); }
+    .profile-avatar img,
+    .profile-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
-    .profile-info.visible {
-      display: flex;
+    body.dark .profile-avatar {
+      background: #2b2621;
+      color: #f4ebe3;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
     }
     .profile-name {
       font-size: 14px;
-      font-weight: 600;
-      color: #1a2634;
+      font-weight: 700;
+      color: #1e2330;
       white-space: nowrap;
+      max-width: 140px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    body.dark .profile-name { color: #e8edf5; }
-    .profile-status {
-      font-size: 11px;
-      color: #5b6f82;
-    }
-    body.dark .profile-status { color: #8a9bbf; }
+    body.dark .profile-name { color: #f4ebe3; }
     .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border: none;
-      border-radius: 60px;
-      padding: 8px 16px;
+      border-radius: 999px;
+      padding: 0.7rem 1.25rem;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       white-space: nowrap;
+      font-family: inherit;
+      background: #f6eadf;
+      color: #1e2330;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+    }
+    body.dark .btn-auth {
+      background: #2b2621;
+      color: #f4ebe3;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+    }
+    .btn-auth:hover { transform: translateY(-1px); }
+    .btn-auth:active {
+      box-shadow: inset 3px 3px 8px #d8cec4, inset -3px -3px 8px #fffffa;
+      transform: none;
+    }
+    body.dark .btn-auth:active {
+      box-shadow: inset 3px 3px 8px #1c1814, inset -3px -3px 8px #3a342e;
     }
     .btn-login {
-      background: #4a7cf7;
-      color: #fff;
+      background: rgba(255, 255, 255, 0.55);
+      font-weight: 700;
+      box-shadow: 4px 4px 12px rgba(216, 206, 196, 0.85), -3px -3px 10px rgba(255, 255, 250, 0.9);
     }
-    .btn-login:hover { background: #3a66d4; }
-    .btn-logout {
-      background: transparent;
-      border: 1px solid #d0d9e0;
-      color: #1a2634;
-    }
-    body.dark .btn-logout {
-      border-color: #3a435c;
-      color: #d0d9e0;
-    }
-    .btn-logout:hover {
-      background: #eef3f8;
-    }
-    body.dark .btn-logout:hover {
-      background: #2a334a;
+    body.dark .btn-login {
+      background: rgba(53, 48, 42, 0.95);
+      box-shadow: 4px 4px 12px rgba(28, 24, 20, 0.9), -3px -3px 10px rgba(58, 52, 46, 0.7);
     }
     .btn-auth.hidden { display: none; }
 
@@ -129,15 +148,15 @@
     .container {
       max-width: 700px;
       width: 100%;
-      background: #ffffff;
+      background: #fff8f1;
       border-radius: 32px;
       padding: 30px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      box-shadow: 0 20px 40px rgba(30, 35, 48, 0.1);
       transition: background 0.3s, box-shadow 0.3s;
     }
     body.dark .container {
-      background: #1e2538;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      background: #35302a;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
 
     /* ----- ШАПКА ----- */
@@ -152,34 +171,50 @@
     .header h1 {
       font-size: 28px;
       font-weight: 700;
-      color: #1a2634;
+      color: #1e2330;
     }
-    body.dark .header h1 { color: #e8edf5; }
+    body.dark .header h1 { color: #f4ebe3; }
     .header-actions {
       display: flex;
       gap: 10px;
       align-items: center;
     }
     .btn-icon {
-      background: transparent;
-      border: 1px solid #d0d9e0;
-      border-radius: 60px;
-      padding: 8px 16px;
-      font-size: 14px;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #f6eadf;
+      color: #1e2330;
       cursor: pointer;
-      transition: 0.2s;
-      color: #1a2634;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     body.dark .btn-icon {
-      border-color: #3a435c;
-      color: #d0d9e0;
+      background: #2b2621;
+      color: #f4ebe3;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
     }
-    .btn-icon:hover {
-      background: #eef3f8;
+    .btn-icon:hover { transform: translateY(-1px); }
+    .btn-icon:active {
+      box-shadow: inset 3px 3px 8px #d8cec4, inset -3px -3px 8px #fffffa;
+      transform: none;
     }
-    body.dark .btn-icon:hover {
-      background: #2a334a;
+    body.dark .btn-icon:active {
+      box-shadow: inset 3px 3px 8px #1c1814, inset -3px -3px 8px #3a342e;
     }
+    .btn-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+    .btn-icon .icon-sun { display: none; }
+    body.dark .btn-icon .icon-moon { display: none; }
+    body.dark .btn-icon .icon-sun { display: block; }
 
     /* ----- ПОЛЕ ВВОДА ----- */
     .add-task {
@@ -187,18 +222,18 @@
       display: flex;
       align-items: center;
       margin-bottom: 24px;
-      border: 1px solid #d0d9e0;
+      border: 1px solid #e2d6c9;
       border-radius: 60px;
-      background: #fafcfd;
+      background: #fff8f1;
       transition: 0.2s;
     }
     body.dark .add-task {
-      background: #252e44;
-      border-color: #3a435c;
+      background: #35302a;
+      border-color: #4a433b;
     }
     .add-task:focus-within {
-      border-color: #4a7cf7;
-      box-shadow: 0 0 0 3px rgba(74,124,247,0.15);
+      border-color: #e9812d;
+      box-shadow: 0 0 0 3px rgba(233,129,45,0.15);
     }
     .add-task input {
       flex: 1;
@@ -212,7 +247,7 @@
       color: inherit;
     }
     body.dark .add-task input {
-      color: #e0e6f0;
+      color: #f4ebe3;
     }
     .add-task button {
       position: absolute;
@@ -220,7 +255,7 @@
       top: 50%;
       transform: translateY(-50%);
       padding: 8px 16px;
-      background: #4a7cf7;
+      background: #e9812d;
       color: #fff;
       border: none;
       border-radius: 60px;
@@ -230,7 +265,7 @@
       transition: 0.2s;
       white-space: nowrap;
     }
-    .add-task button:hover:not(:disabled) { background: #3a66d4; }
+    .add-task button:hover:not(:disabled) { background: #d46f1f; }
     .add-task button:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -248,21 +283,21 @@
       align-items: center;
       gap: 12px;
       padding: 12px 16px;
-      background: #f8fafc;
+      background: #fff8f1;
       border-radius: 16px;
       margin-bottom: 8px;
       transition: 0.2s;
       border: 1px solid transparent;
     }
     body.dark .task-list li {
-      background: #1f283e;
-      border-color: #2a334a;
+      background: #35302a;
+      border-color: #4a433b;
     }
     .task-list li:hover {
-      border-color: #d0d9e0;
+      border-color: #e2d6c9;
     }
     body.dark .task-list li:hover {
-      border-color: #3a435c;
+      border-color: #4a433b;
     }
     .task-list li.completed .task-text {
       text-decoration: line-through;
@@ -272,7 +307,7 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 2px solid #b0c4d9;
+      border: 2px solid #c4b8aa;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -282,16 +317,16 @@
       background: transparent;
     }
     body.dark .task-list li .task-check {
-      border-color: #4a5a7a;
+      border-color: #8a8176;
     }
     .task-list li .task-check.done {
-      background: #4a7cf7;
-      border-color: #4a7cf7;
+      background: #e9812d;
+      border-color: #e9812d;
       color: #fff;
     }
     .task-list li .task-text {
       flex: 1;
-      font-family: 'Nunito', 'Manrope', system-ui, sans-serif;
+      font-family: 'Nunito', 'Comfortaa', system-ui, sans-serif;
       font-size: 17px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -301,30 +336,30 @@
     .task-list li .task-delete {
       background: transparent;
       border: none;
-      color: #b0c4d9;
+      color: #c4b8aa;
       font-size: 18px;
       cursor: pointer;
       transition: 0.2s;
       padding: 0 4px;
     }
     .task-list li .task-delete:hover {
-      color: #e74c3c;
+      color: #e31b23;
     }
     .task-list li .task-delete.locked {
       opacity: 0.35;
       cursor: not-allowed;
     }
     .task-list li .task-delete.locked:hover {
-      color: #b0c4d9;
+      color: #c4b8aa;
     }
     body.dark .task-list li .task-delete {
-      color: #4a5a7a;
+      color: #8a8176;
     }
     body.dark .task-list li .task-delete:hover {
       color: #ff6b6b;
     }
     body.dark .task-list li .task-delete.locked:hover {
-      color: #4a5a7a;
+      color: #8a8176;
     }
 
     /* ----- ПРИОРИТЕТ В СПИСКЕ ----- */
@@ -337,28 +372,28 @@
       white-space: nowrap;
     }
     .task-list li .task-priority.low {
-      background: #e8edf2;
-      color: #5b6f82;
+      background: #e2d6c9;
+      color: #6e7267;
     }
     .task-list li .task-priority.normal {
-      background: #e8f0fe;
-      color: #3a66d4;
+      background: #ffe8d4;
+      color: #d46f1f;
     }
     .task-list li .task-priority.high {
-      background: #fde8e8;
-      color: #c0392b;
+      background: #fde4e4;
+      color: #e31b23;
     }
     body.dark .task-list li .task-priority.low {
-      background: #2a334a;
-      color: #8a9bbf;
+      background: #4a433b;
+      color: #b5aa9e;
     }
     body.dark .task-list li .task-priority.normal {
-      background: #243356;
-      color: #7aa2ff;
+      background: #4a3f30;
+      color: #f08a3a;
     }
     body.dark .task-list li .task-priority.high {
-      background: #3a2430;
-      color: #ff8a8a;
+      background: #3a2828;
+      color: #ff6b6b;
     }
 
     /* ----- ФИЛЬТРЫ И ДЕЙСТВИЯ ----- */
@@ -367,10 +402,10 @@
       flex-direction: column;
       gap: 10px;
       padding-top: 12px;
-      border-top: 1px solid #e8edf2;
+      border-top: 1px solid #e2d6c9;
     }
     body.dark .toolbar {
-      border-top-color: #2a334a;
+      border-top-color: #4a433b;
     }
     .toolbar-row {
       display: flex;
@@ -386,37 +421,37 @@
     }
     .filters button {
       background: transparent;
-      border: 1px solid #d0d9e0;
+      border: 1px solid #e2d6c9;
       border-radius: 60px;
       padding: 6px 16px;
       font-size: 14px;
       cursor: pointer;
       transition: 0.2s;
-      color: #1a2634;
+      color: #1e2330;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     body.dark .filters button {
-      border-color: #3a435c;
-      color: #d0d9e0;
+      border-color: #4a433b;
+      color: #e2d6c9;
     }
     .filters button.active {
-      background: #4a7cf7;
+      background: #e9812d;
       color: #fff;
-      border-color: #4a7cf7;
+      border-color: #e9812d;
     }
     .filters.priority-filters button[data-priority="low"].active {
-      background: #5b6f82;
-      border-color: #5b6f82;
+      background: #6e7267;
+      border-color: #6e7267;
     }
     .filters.priority-filters button[data-priority="normal"].active {
-      background: #3a66d4;
-      border-color: #3a66d4;
+      background: #d46f1f;
+      border-color: #d46f1f;
     }
     .filters.priority-filters button[data-priority="high"].active {
-      background: #c0392b;
-      border-color: #c0392b;
+      background: #e31b23;
+      border-color: #e31b23;
     }
     .filters button .count {
       font-weight: 600;
@@ -433,7 +468,7 @@
     .actions button {
       background: transparent;
       border: none;
-      color: #5b6f82;
+      color: #6e7267;
       font-size: 14px;
       cursor: pointer;
       transition: 0.2s;
@@ -441,20 +476,20 @@
       border-radius: 60px;
     }
     body.dark .actions button {
-      color: #8a9bbf;
+      color: #b5aa9e;
     }
     .actions button:hover {
-      background: #eef3f8;
+      background: #f0e4d8;
     }
     body.dark .actions button:hover {
-      background: #2a334a;
+      background: #4a433b;
     }
 
     /* ----- МОДАЛКА ПРИОРИТЕТА ----- */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(18, 24, 38, 0.45);
+      background: rgba(43, 38, 33, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -467,71 +502,71 @@
     .modal {
       width: 100%;
       max-width: 380px;
-      background: #fff;
+      background: #fff8f1;
       border-radius: 24px;
       padding: 28px 24px;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.18);
+      box-shadow: 0 24px 48px rgba(30, 35, 48, 0.16);
     }
     body.dark .modal {
-      background: #1e2538;
-      border: 1px solid #3a435c;
+      background: #35302a;
+      border: 1px solid #4a433b;
     }
     .modal h2 {
       font-size: 20px;
       margin-bottom: 8px;
-      color: #1a2634;
+      color: #1e2330;
     }
-    body.dark .modal h2 { color: #e8edf5; }
+    body.dark .modal h2 { color: #f4ebe3; }
     .modal .modal-preview {
       font-size: 14px;
-      color: #5b6f82;
+      color: #6e7267;
       margin-bottom: 20px;
       word-break: break-word;
     }
-    body.dark .modal .modal-preview { color: #8a9bbf; }
+    body.dark .modal .modal-preview { color: #b5aa9e; }
     .modal-choices {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .modal-choices button {
-      border: 1px solid #d0d9e0;
-      background: #f8fafc;
+      border: 1px solid #e2d6c9;
+      background: #fff8f1;
       border-radius: 16px;
       padding: 14px 16px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
-      color: #1a2634;
+      color: #1e2330;
       text-align: left;
     }
     body.dark .modal-choices button {
-      background: #1f283e;
-      border-color: #3a435c;
-      color: #e0e6f0;
+      background: #35302a;
+      border-color: #4a433b;
+      color: #f4ebe3;
     }
     .modal-choices button:hover {
-      border-color: #4a7cf7;
-      background: #eef3f8;
+      border-color: #e9812d;
+      background: #f0e4d8;
     }
     body.dark .modal-choices button:hover {
-      background: #2a334a;
+      background: #4a433b;
     }
     .modal-choices button[data-priority="high"] {
-      border-color: #e8a0a0;
-      color: #c0392b;
+      border-color: #f0a0a0;
+      color: #e31b23;
     }
     .modal-choices button[data-priority="high"]:hover {
-      background: #fde8e8;
-      border-color: #c0392b;
+      background: #fde4e4;
+      border-color: #e31b23;
     }
     body.dark .modal-choices button[data-priority="high"] {
-      border-color: #6a3a44;
-      color: #ff8a8a;
+      border-color: #5a3030;
+      color: #ff6b6b;
     }
     body.dark .modal-choices button[data-priority="high"]:hover {
-      background: #3a2430;
+      background: #3a2828;
     }
     .modal-form {
       display: flex;
@@ -540,26 +575,26 @@
     }
     .modal-form input {
       padding: 12px 16px;
-      border: 1px solid #d0d9e0;
+      border: 1px solid #e2d6c9;
       border-radius: 14px;
       font-size: 15px;
       outline: none;
-      background: #fafcfd;
+      background: #fff8f1;
       color: inherit;
     }
     body.dark .modal-form input {
-      background: #252e44;
-      border-color: #3a435c;
-      color: #e0e6f0;
+      background: #35302a;
+      border-color: #4a433b;
+      color: #f4ebe3;
     }
     .modal-form input:focus {
-      border-color: #4a7cf7;
-      box-shadow: 0 0 0 3px rgba(74,124,247,0.15);
+      border-color: #e9812d;
+      box-shadow: 0 0 0 3px rgba(233,129,45,0.15);
     }
     .modal-form .btn-submit {
       margin-top: 4px;
       padding: 12px 16px;
-      background: #4a7cf7;
+      background: #e9812d;
       color: #fff;
       border: none;
       border-radius: 14px;
@@ -567,29 +602,281 @@
       font-size: 15px;
       cursor: pointer;
     }
-    .modal-form .btn-submit:hover { background: #3a66d4; }
+    .modal-form .btn-submit:hover { background: #d46f1f; }
     .modal-cancel {
       margin-top: 12px;
       width: 100%;
       border: none;
       background: transparent;
-      color: #5b6f82;
+      color: #6e7267;
       font-size: 14px;
       cursor: pointer;
       padding: 8px;
     }
-    body.dark .modal-cancel { color: #8a9bbf; }
+    body.dark .modal-cancel { color: #b5aa9e; }
+
+    /* ----- AUTH КАК В БЛОКНОТЕ ----- */
+    .modal-overlay.auth-overlay {
+      background: rgba(30, 35, 48, 0.28);
+      backdrop-filter: blur(6px);
+    }
+    .auth-modal {
+      width: min(100%, 430px);
+      padding: 2rem 1.85rem;
+      background: #f6eadf;
+      border-radius: 24px;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+      border: none;
+      position: relative;
+      z-index: 1;
+    }
+    body.dark .auth-modal {
+      background: #2b2621;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+      border: none;
+    }
+    .auth-modal h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: #1e2330;
+    }
+    body.dark .auth-modal h2 { color: #f4ebe3; }
+    .auth-modal .subtitle {
+      color: #6e7267;
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+    }
+    body.dark .auth-modal .subtitle { color: #b5aa9e; }
+    .auth-modal .form-group {
+      margin-bottom: 1rem;
+    }
+    .auth-modal .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      color: #6e7267;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+    body.dark .auth-modal .form-group label { color: #b5aa9e; }
+    .auth-modal .form-group input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: none;
+      background: #f6eadf;
+      color: #1e2330;
+      outline: none;
+      box-shadow: inset 3px 3px 8px #d8cec4, inset -3px -3px 8px #fffffa;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    body.dark .auth-modal .form-group input {
+      background: #2b2621;
+      color: #f4ebe3;
+      box-shadow: inset 3px 3px 8px #1c1814, inset -3px -3px 8px #3a342e;
+    }
+    .auth-modal .form-group input:focus {
+      box-shadow: inset 3px 3px 8px #d8cec4, inset -3px -3px 8px #fffffa, 0 0 0 2px rgba(233, 129, 45, 0.25);
+    }
+    body.dark .auth-modal .form-group input:focus {
+      box-shadow: inset 3px 3px 8px #1c1814, inset -3px -3px 8px #3a342e, 0 0 0 2px rgba(240, 138, 58, 0.3);
+    }
+    .auth-modal .auth-error {
+      display: none;
+      margin-bottom: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 14px;
+      background: #fde4e4;
+      color: #e31b23;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .auth-modal .auth-error.visible { display: block; }
+    body.dark .auth-modal .auth-error {
+      background: #3a2828;
+      color: #ff6b6b;
+    }
+    .auth-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1.35rem;
+    }
+    .auth-actions .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.45rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.55);
+      color: #1e2330;
+      box-shadow: 4px 4px 12px rgba(216, 206, 196, 0.85), -3px -3px 10px rgba(255, 255, 250, 0.9);
+      transition: 0.2s;
+    }
+    body.dark .auth-actions .btn-primary {
+      background: rgba(53, 48, 42, 0.95);
+      color: #f4ebe3;
+      box-shadow: 4px 4px 12px rgba(28, 24, 20, 0.9), -3px -3px 10px rgba(58, 52, 46, 0.7);
+    }
+    .auth-actions .btn-primary:hover {
+      background: rgba(255, 255, 255, 0.75);
+      transform: translateY(-1px);
+    }
+    body.dark .auth-actions .btn-primary:hover {
+      background: rgba(62, 56, 49, 1);
+    }
+    .auth-actions .btn-ghost {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.45rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: #6e7267;
+      box-shadow: none;
+    }
+    body.dark .auth-actions .btn-ghost { color: #b5aa9e; }
+    .auth-actions .btn-ghost:hover {
+      color: #1e2330;
+      background: rgba(246, 234, 223, 0.45);
+    }
+    body.dark .auth-actions .btn-ghost:hover {
+      color: #f4ebe3;
+      background: rgba(43, 38, 33, 0.65);
+    }
+    .auth-field-name { display: none; }
+    .auth-modal.is-register .auth-field-name { display: block; }
+    .confirm-modal {
+      width: min(100%, 400px);
+      padding: 1.35rem 1.3rem 1.2rem;
+      background: #f6eadf;
+      border-radius: 24px;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+    }
+    body.dark .confirm-modal {
+      background: #2b2621;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+    }
+    .confirm-modal .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.95rem;
+    }
+    .confirm-modal .modal-head h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0;
+      color: #1e2330;
+    }
+    body.dark .confirm-modal .modal-head h2 { color: #f4ebe3; }
+    .confirm-text {
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: #fff8f1;
+      box-shadow: inset 3px 3px 8px #d8cec4, inset -3px -3px 8px #fffffa;
+      color: #6e7267;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.dark .confirm-text {
+      background: #2b2621;
+      color: #b5aa9e;
+      box-shadow: inset 3px 3px 8px #1c1814, inset -3px -3px 8px #3a342e;
+    }
+    .confirm-foot {
+      margin-top: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .confirm-foot .btn-auth { flex: 1; }
+
+    /* ----- ВЫБОР АВАТАРА ----- */
+    .avatar-modal {
+      width: min(100%, 420px);
+      padding: 1.35rem 1.3rem 1.2rem;
+      background: #f6eadf;
+      border-radius: 24px;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+    }
+    body.dark .avatar-modal {
+      background: #2b2621;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+    }
+    .avatar-modal h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 0.4rem;
+      color: #1e2330;
+    }
+    body.dark .avatar-modal h2 { color: #f4ebe3; }
+    .avatar-modal .subtitle {
+      color: #6e7267;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+    body.dark .avatar-modal .subtitle { color: #b5aa9e; }
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.7rem;
+    }
+    .avatar-opt {
+      width: 100%;
+      aspect-ratio: 1;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      background: #f6eadf;
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.dark .avatar-opt {
+      background: #2b2621;
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+    }
+    .avatar-opt:hover { transform: translateY(-2px); }
+    .avatar-opt.is-selected {
+      box-shadow: 0 0 0 3px #e9812d, 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
+    }
+    body.dark .avatar-opt.is-selected {
+      box-shadow: 0 0 0 3px #f08a3a, 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
+    }
+    .avatar-opt svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .avatar-section-label {
+      grid-column: 1 / -1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6e7267;
+      margin-top: 0.35rem;
+    }
+    body.dark .avatar-section-label { color: #b5aa9e; }
+    .avatar-modal .confirm-foot { margin-top: 1.1rem; }
 
     /* ----- МОДАЛКА ПРЕМИУМ-ПРЕДЛОЖЕНИЯ ----- */
     .modal.premium-modal {
       text-align: center;
       padding: 32px 28px;
-      background: linear-gradient(165deg, #ffffff 0%, #f7f9fc 100%);
+      background: linear-gradient(165deg, #fff8f1 0%, #f6eadf 100%);
       overflow: hidden;
       position: relative;
     }
     body.dark .modal.premium-modal {
-      background: linear-gradient(165deg, #232b42 0%, #1a2134 100%);
+      background: linear-gradient(165deg, #35302a 0%, #2b2621 100%);
     }
     .premium-modal::before {
       content: '';
@@ -599,7 +886,7 @@
       transform: translateX(-50%);
       width: 160px;
       height: 160px;
-      background: radial-gradient(circle, rgba(74,124,247,0.18), transparent 70%);
+      background: radial-gradient(circle, rgba(233,129,45,0.18), transparent 70%);
       pointer-events: none;
     }
     .premium-modal .premium-icon {
@@ -607,13 +894,13 @@
       height: 64px;
       margin: 0 auto 16px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #4a7cf7, #6b9bff);
+      background: linear-gradient(135deg, #e9812d, #efca59);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
-      box-shadow: 0 12px 28px rgba(74,124,247,0.28);
+      box-shadow: 0 12px 28px rgba(233,129,45,0.28);
       position: relative;
     }
     .premium-modal h2 {
@@ -633,7 +920,7 @@
       position: relative;
     }
     .premium-modal .btn-premium {
-      background: #4a7cf7;
+      background: #e9812d;
       color: #fff;
       border: none;
       border-radius: 16px;
@@ -644,7 +931,7 @@
       transition: 0.2s;
     }
     .premium-modal .btn-premium:hover {
-      background: #3a66d4;
+      background: #d46f1f;
       transform: translateY(-1px);
     }
     .premium-modal .modal-cancel {
@@ -655,7 +942,7 @@
     .premium-banner {
       margin-top: 24px;
       padding: 20px 24px;
-      background: linear-gradient(135deg, #f9f3e6, #f1e8d5);
+      background: linear-gradient(135deg, #fff8f1, #f6eadf);
       border-radius: 24px;
       display: flex;
       justify-content: space-between;
@@ -664,21 +951,21 @@
       gap: 16px;
     }
     body.dark .premium-banner {
-      background: linear-gradient(135deg, #2a2f45, #1f263a);
-      border: 1px solid #3a435c;
+      background: linear-gradient(135deg, #35302a, #2b2621);
+      border: 1px solid #4a433b;
     }
     .premium-banner .text {
       font-size: 15px;
-      color: #1a2634;
+      color: #1e2330;
     }
     body.dark .premium-banner .text {
-      color: #d0d9e0;
+      color: #e2d6c9;
     }
     .premium-banner .text strong {
-      color: #4a7cf7;
+      color: #e9812d;
     }
     .premium-banner .btn-donate {
-      background: #4a7cf7;
+      background: #e9812d;
       color: #fff;
       border: none;
       padding: 12px 28px;
@@ -692,7 +979,7 @@
       gap: 8px;
     }
     .premium-banner .btn-donate:hover {
-      background: #3a66d4;
+      background: #d46f1f;
       transform: scale(1.02);
     }
     .premium-banner .btn-donate i {
@@ -705,14 +992,14 @@
       position: fixed;
       bottom: 30px;
       right: 30px;
-      background: #4a7cf7;
+      background: #e9812d;
       color: #fff;
       border: none;
       padding: 16px 24px;
       border-radius: 60px;
       font-weight: 600;
       font-size: 16px;
-      box-shadow: 0 8px 30px rgba(74,124,247,0.3);
+      box-shadow: 0 8px 30px rgba(233,129,45,0.3);
       cursor: pointer;
       transition: 0.3s;
       z-index: 100;
@@ -749,10 +1036,9 @@
 <!-- ВЕРХНЯЯ ПАНЕЛЬ ПРОФИЛЯ -->
 <header class="top-bar">
   <div class="profile-panel">
-    <div class="profile-avatar" id="profileAvatar">?</div>
-    <div class="profile-info" id="profileInfo">
+    <div class="profile-chip" id="profileChip">
+      <button type="button" class="profile-avatar" id="profileAvatar" title="Выбрать аватар" aria-label="Выбрать аватар">?</button>
       <span class="profile-name" id="profileName">Гость</span>
-      <span class="profile-status" id="profileStatus">не авторизован</span>
     </div>
     <button type="button" class="btn-auth btn-login" id="loginBtn">Войти</button>
     <button type="button" class="btn-auth btn-logout hidden" id="logoutBtn">Выйти</button>
@@ -763,10 +1049,36 @@
 <div class="container" id="app">
   <!-- ШАПКА -->
   <div class="header">
-    <h1>📋 Задачи</h1>
+    <h1>Задачи</h1>
     <div class="header-actions">
-      <button class="btn-icon" id="themeToggle" title="Тёмная тема">🌙</button>
-      <button class="btn-icon" id="clearTasks" title="Очистить выполненные">✖️</button>
+      <button class="btn-icon" id="donateBtn" title="Поддержать" aria-label="Поддержать">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 20s-7-4.35-7-9.2A3.8 3.8 0 0 1 12 8.2 3.8 3.8 0 0 1 19 10.8C19 15.65 12 20 12 20z" fill="currentColor" opacity="0.92"/>
+        </svg>
+      </button>
+      <button class="btn-icon" id="themeToggle" title="Тёмная тема" aria-label="Тёмная тема">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.15 14.1A7.45 7.45 0 0 1 9.9 3.85 8.5 8.5 0 1 0 20.15 14.1z" fill="currentColor"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <line x1="12" y1="2.4" x2="12" y2="4.9"/>
+            <line x1="12" y1="19.1" x2="12" y2="21.6"/>
+            <line x1="2.4" y1="12" x2="4.9" y2="12"/>
+            <line x1="19.1" y1="12" x2="21.6" y2="12"/>
+            <line x1="4.95" y1="4.95" x2="6.75" y2="6.75"/>
+            <line x1="17.25" y1="17.25" x2="19.05" y2="19.05"/>
+            <line x1="19.05" y1="4.95" x2="17.25" y2="6.75"/>
+            <line x1="6.75" y1="17.25" x2="4.95" y2="19.05"/>
+          </g>
+        </svg>
+      </button>
+      <button class="btn-icon" id="clearTasks" title="Очистить выполненные" aria-label="Очистить выполненные">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
   </div>
 
@@ -793,33 +1105,64 @@
         <button data-filter="completed">Выполненные <span class="count" id="doneCount">0</span></button>
       </div>
       <div class="actions">
-        <button id="sortByDate">📅 По дате</button>
+        <button id="sortByDate">По дате</button>
       </div>
     </div>
   </div>
+</div>
+</div>
 
-  <!-- ПРЕМИУМ / ДОНАТ -->
-  <div class="premium-banner" id="premiumBanner">
-    <div class="text">
-      💎 <strong>Поддержите проект</strong> – снимите лимит на задачи (бесплатно до 10), разблокируйте удаление и премиум-функции.
-    </div>
-    <button class="btn-donate" id="donateBtn">
-      <i>❤️</i> Поддержать
-    </button>
+<!-- МОДАЛКА ВХОДА / РЕГИСТРАЦИИ -->
+<div class="modal-overlay auth-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <div class="modal auth-modal" id="authCard">
+    <h2 id="loginModalTitle">Вход</h2>
+    <p class="subtitle" id="authSubtitle">Войдите, чтобы открыть свои задачи</p>
+    <div class="auth-error" id="authError"></div>
+    <form id="loginForm" autocomplete="on">
+      <div class="form-group auth-field-name" id="authNameGroup">
+        <label for="loginNameInput">Имя</label>
+        <input id="loginNameInput" name="name" type="text" placeholder="Ваше имя" maxlength="40" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="loginEmailInput">Почта</label>
+        <input id="loginEmailInput" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="loginPasswordInput">Пароль</label>
+        <input id="loginPasswordInput" name="password" type="password" placeholder="Ваш пароль" required autocomplete="current-password">
+      </div>
+      <div class="auth-actions">
+        <button type="submit" class="btn-primary" id="authSubmitBtn">Войти</button>
+        <button type="button" class="btn-ghost" id="authSwitchBtn">Нет аккаунта, хочу создать</button>
+        <button type="button" class="btn-ghost" id="loginCancel">Отмена</button>
+      </div>
+    </form>
   </div>
 </div>
+
+<!-- МОДАЛКА ВЫХОДА -->
+<div class="modal-overlay auth-overlay" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+  <div class="confirm-modal">
+    <div class="modal-head">
+      <h2 id="logoutTitle">Выйти?</h2>
+    </div>
+    <div class="confirm-text">Завершить сеанс в этом браузере? Задачи останутся на устройстве.</div>
+    <div class="confirm-foot">
+      <button type="button" class="btn-auth" id="logoutCancelBtn">Остаться</button>
+      <button type="button" class="btn-auth btn-login" id="logoutConfirmBtn">Выйти</button>
+    </div>
+  </div>
 </div>
 
-<!-- МОДАЛКА ВХОДА -->
-<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-  <div class="modal">
-    <h2 id="loginModalTitle">Вход в профиль</h2>
-    <p class="modal-preview">Введите имя, чтобы войти</p>
-    <form class="modal-form" id="loginForm">
-      <input type="text" id="loginNameInput" placeholder="Ваше имя" maxlength="40" required autocomplete="username">
-      <button type="submit" class="btn-submit">Войти</button>
-    </form>
-    <button type="button" class="modal-cancel" id="loginCancel">Отмена</button>
+<!-- МОДАЛКА ВЫБОРА АВАТАРА -->
+<div class="modal-overlay auth-overlay" id="avatarModal" role="dialog" aria-modal="true" aria-labelledby="avatarTitle">
+  <div class="avatar-modal">
+    <h2 id="avatarTitle">Выберите аватар</h2>
+    <p class="subtitle">5 мужских и 5 женских деловых иконок</p>
+    <div class="avatar-grid" id="avatarGrid"></div>
+    <div class="confirm-foot">
+      <button type="button" class="btn-auth" id="avatarCancelBtn">Закрыть</button>
+    </div>
   </div>
 </div>
 
@@ -850,8 +1193,7 @@
   </div>
 </div>
 
-<!-- ПЛАВАЮЩАЯ КНОПКА ДОНАТА (показывается только на мобильных) -->
-<button class="floating-donate" id="floatingDonate">❤️ Поддержать</button>
+<!-- (плавающая кнопка доната убрана) -->
 
 <script>
   // ============================================================
@@ -860,6 +1202,7 @@
   const STORAGE_KEY = 'premiumTasks_data';
   const PREMIUM_KEY = 'premiumTasks_premium';
   const USER_KEY = 'premiumTasks_user';
+  const USERS_KEY = 'premiumTasks_users';
   const MAX_FREE_TASKS = 10;
   const PRIORITY_LABELS = {
     low: 'Не важно',
@@ -873,6 +1216,7 @@
   let premium = false;
   let pendingTaskText = '';
   let currentUser = null;
+  let authMode = 'login';
 
   const taskList = document.getElementById('taskList');
   const taskInput = document.getElementById('taskInput');
@@ -889,8 +1233,6 @@
   const priorityBtns = document.querySelectorAll('.priority-filters button');
   const sortBtn = document.getElementById('sortByDate');
   const donateBtn = document.getElementById('donateBtn');
-  const floatingDonate = document.getElementById('floatingDonate');
-  const premiumBanner = document.getElementById('premiumBanner');
   const premiumModal = document.getElementById('premiumModal');
   const premiumModalIcon = document.getElementById('premiumModalIcon');
   const premiumModalTitle = document.getElementById('premiumModalTitle');
@@ -903,13 +1245,39 @@
   const loginBtn = document.getElementById('loginBtn');
   const logoutBtn = document.getElementById('logoutBtn');
   const loginModal = document.getElementById('loginModal');
+  const logoutModal = document.getElementById('logoutModal');
+  const avatarModal = document.getElementById('avatarModal');
+  const avatarGrid = document.getElementById('avatarGrid');
+  const avatarCancelBtn = document.getElementById('avatarCancelBtn');
   const loginForm = document.getElementById('loginForm');
+  const authCard = document.getElementById('authCard');
+  const authSubtitle = document.getElementById('authSubtitle');
+  const authError = document.getElementById('authError');
+  const authSubmitBtn = document.getElementById('authSubmitBtn');
+  const authSwitchBtn = document.getElementById('authSwitchBtn');
   const loginNameInput = document.getElementById('loginNameInput');
+  const loginEmailInput = document.getElementById('loginEmailInput');
+  const loginPasswordInput = document.getElementById('loginPasswordInput');
   const loginCancel = document.getElementById('loginCancel');
+  const logoutCancelBtn = document.getElementById('logoutCancelBtn');
+  const logoutConfirmBtn = document.getElementById('logoutConfirmBtn');
+  const profileChip = document.getElementById('profileChip');
   const profileAvatar = document.getElementById('profileAvatar');
-  const profileInfo = document.getElementById('profileInfo');
   const profileName = document.getElementById('profileName');
-  const profileStatus = document.getElementById('profileStatus');
+  const loginModalTitle = document.getElementById('loginModalTitle');
+
+  const AVATARS = [
+    { id: 'm1', gender: 'm', label: 'Мужской 1', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#d7c4a8"/><ellipse cx="40" cy="30" rx="16" ry="18" fill="#c48a6a"/><path d="M24 22c2-10 30-10 32 0 1 6-4 10-16 10S23 28 24 22z" fill="#2b241c"/><rect x="28" y="48" width="24" height="22" rx="4" fill="#1e2330"/><rect x="34" y="52" width="12" height="8" fill="#f4ebe3"/><circle cx="34" cy="30" r="1.4" fill="#2b241c"/><circle cx="46" cy="30" r="1.4" fill="#2b241c"/><path d="M35 36c2 2 8 2 10 0" stroke="#8a5a44" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>` },
+    { id: 'm2', gender: 'm', label: 'Мужской 2', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#c9d6e5"/><ellipse cx="40" cy="30" rx="16" ry="18" fill="#e0b090"/><path d="M22 26c4-12 32-12 36 0v4H22z" fill="#3d342c"/><rect x="26" y="48" width="28" height="24" rx="3" fill="#2832c2"/><path d="M36 48h8l2 10h-12z" fill="#ffffff"/><circle cx="34" cy="30" r="1.5" fill="#2b241c"/><circle cx="46" cy="30" r="1.5" fill="#2b241c"/><path d="M36 37h8" stroke="#b07a5a" stroke-width="1.2" stroke-linecap="round"/><rect x="30" y="18" width="20" height="5" rx="2" fill="#1e2330"/></svg>` },
+    { id: 'm3', gender: 'm', label: 'Мужской 3', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#efe0c8"/><ellipse cx="40" cy="31" rx="15" ry="17" fill="#8d5a3c"/><path d="M25 20c3-8 27-8 30 0-2 8-8 11-15 11s-13-3-15-11z" fill="#1a1410"/><rect x="27" y="48" width="26" height="24" rx="4" fill="#2f3b2e"/><rect x="37" y="48" width="6" height="24" fill="#c9a227"/><circle cx="34" cy="31" r="1.3" fill="#1a1410"/><circle cx="46" cy="31" r="1.3" fill="#1a1410"/><path d="M35 38c3 2 7 2 10 0" stroke="#5c3a28" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M32 42c3 3 13 3 16 0" stroke="#5c3a28" stroke-width="1.4" fill="none"/></svg>` },
+    { id: 'm4', gender: 'm', label: 'Мужской 4', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#e8d5c4"/><ellipse cx="40" cy="30" rx="16" ry="18" fill="#f0c2a0"/><path d="M23 28c2-14 32-14 34 0 0 5-6 8-17 8S23 33 23 28z" fill="#6b4e3a"/><rect x="25" y="48" width="30" height="24" rx="3" fill="#4a433b"/><circle cx="40" cy="56" r="3" fill="#efca59"/><circle cx="34" cy="30" r="1.4" fill="#4a3224"/><circle cx="46" cy="30" r="1.4" fill="#4a3224"/><path d="M35 37c3 1.5 7 1.5 10 0" stroke="#c48a6a" stroke-width="1.2" fill="none" stroke-linecap="round"/><rect x="22" y="22" width="8" height="14" rx="2" fill="#6b4e3a"/><rect x="50" y="22" width="8" height="14" rx="2" fill="#6b4e3a"/></svg>` },
+    { id: 'm5', gender: 'm', label: 'Мужской 5', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#dfe7ef"/><ellipse cx="40" cy="30" rx="15" ry="17" fill="#d4a07a"/><path d="M26 18h28v10c0 6-6 10-14 10s-14-4-14-10V18z" fill="#f4ebe3"/><rect x="28" y="48" width="24" height="22" rx="3" fill="#1e2330"/><path d="M34 48h12v6H34z" fill="#e9812d"/><circle cx="34" cy="30" r="1.3" fill="#3a2a20"/><circle cx="46" cy="30" r="1.3" fill="#3a2a20"/><path d="M36 36h8" stroke="#a07050" stroke-width="1.2" stroke-linecap="round"/><path d="M28 20h24" stroke="#cfc6bc" stroke-width="3" stroke-linecap="round"/></svg>` },
+    { id: 'f1', gender: 'f', label: 'Женский 1', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#f0d9c8"/><path d="M18 28c2-18 42-18 44 0 2 14-8 28-22 28S16 42 18 28z" fill="#2b241c"/><ellipse cx="40" cy="32" rx="14" ry="16" fill="#e8b090"/><rect x="27" y="48" width="26" height="24" rx="8" fill="#2832c2"/><path d="M34 48h12v7c0 3-3 5-6 5s-6-2-6-5V48z" fill="#f4ebe3"/><circle cx="34" cy="32" r="1.3" fill="#3a2a20"/><circle cx="46" cy="32" r="1.3" fill="#3a2a20"/><path d="M35 38c3 2 7 2 10 0" stroke="#c48a6a" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="30" cy="36" r="2" fill="#efa4c1" opacity="0.7"/><circle cx="50" cy="36" r="2" fill="#efa4c1" opacity="0.7"/></svg>` },
+    { id: 'f2', gender: 'f', label: 'Женский 2', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#e6dcc8"/><path d="M20 22c4-12 36-12 40 0v20c-4 10-12 16-20 16S24 52 20 42V22z" fill="#c45c2a"/><ellipse cx="40" cy="31" rx="14" ry="16" fill="#f2c4a0"/><rect x="28" y="48" width="24" height="24" rx="4" fill="#6e7267"/><circle cx="40" cy="55" r="2.5" fill="#efca59"/><circle cx="34" cy="31" r="1.3" fill="#4a3224"/><circle cx="46" cy="31" r="1.3" fill="#4a3224"/><path d="M36 37c2 1.5 6 1.5 8 0" stroke="#c48a6a" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M28 20c4 4 20 4 24 0" stroke="#a04820" stroke-width="3" fill="none"/></svg>` },
+    { id: 'f3', gender: 'f', label: 'Женский 3', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#dde8f0"/><path d="M22 30c1-16 35-16 36 0 1 12-8 22-18 22S21 42 22 30z" fill="#1e2330"/><ellipse cx="40" cy="31" rx="13" ry="15" fill="#c48a6a"/><rect x="26" y="48" width="28" height="24" rx="6" fill="#e9812d"/><path d="M33 48h14l-2 10H35z" fill="#fff8f1"/><circle cx="34" cy="31" r="1.2" fill="#2b241c"/><circle cx="46" cy="31" r="1.2" fill="#2b241c"/><path d="M35 37c3 2 7 2 10 0" stroke="#8a5a44" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M30 26c3-4 17-4 20 0" stroke="#3a435c" stroke-width="2" fill="none"/></svg>` },
+    { id: 'f4', gender: 'f', label: 'Женский 4', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#f3e2d4"/><path d="M16 34c4-20 44-20 48 0-2 16-12 28-24 28S18 50 16 34z" fill="#4a3224"/><ellipse cx="40" cy="32" rx="14" ry="15" fill="#e0a888"/><rect x="27" y="48" width="26" height="24" rx="10" fill="#2832c2"/><rect x="36" y="48" width="8" height="14" fill="#f4ebe3"/><circle cx="34" cy="32" r="1.3" fill="#3a2a20"/><circle cx="46" cy="32" r="1.3" fill="#3a2a20"/><path d="M35 38c3 1.8 7 1.8 10 0" stroke="#b07a5a" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="28" cy="48" r="3" fill="#efa4c1"/><circle cx="52" cy="48" r="3" fill="#efa4c1"/></svg>` },
+    { id: 'f5', gender: 'f', label: 'Женский 5', svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="40" r="40" fill="#e9e0d2"/><path d="M24 18c6-8 26-8 32 0 4 6 2 16-4 20H28c-6-4-8-14-4-20z" fill="#f0c45c"/><ellipse cx="40" cy="31" rx="13" ry="15" fill="#f5c8a8"/><rect x="28" y="48" width="24" height="24" rx="3" fill="#1e2330"/><path d="M34 55h12" stroke="#efca59" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="31" r="1.2" fill="#4a3224"/><circle cx="46" cy="31" r="1.2" fill="#4a3224"/><path d="M36 37c2 1.4 6 1.4 8 0" stroke="#c48a6a" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M32 22c3 3 13 3 16 0" stroke="#d4a84a" stroke-width="2" fill="none"/></svg>` }
+  ];
 
   // ============================================================
   // 2. ЗАГРУЗКА / СОХРАНЕНИЕ
@@ -960,7 +1328,7 @@
     if (filtered.length === 0) {
       const li = document.createElement('li');
       li.style.textAlign = 'center';
-      li.style.color = '#8a9bbf';
+      li.style.color = '#b5aa9e';
       li.style.padding = '30px 0';
       li.textContent = '✨ Задач пока нет. Добавьте первую!';
       taskList.appendChild(li);
@@ -1033,28 +1401,66 @@
   function updateUI() {
     render();
     updateAuthUI();
-    premiumBanner.style.display = premium ? 'none' : 'flex';
-    const isDark = document.body.classList.contains('dark');
-    themeToggle.textContent = isDark ? '☀️' : '🌙';
   }
 
   // ============================================================
-  // 3.5. ПРОФИЛЬ / ВХОД
+  // 3.5. ПРОФИЛЬ / ВХОД (как в лучшем блокноте)
   // ============================================================
+  function getUsers() {
+    try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
+    catch (e) { return []; }
+  }
+
+  function saveUsers(users) {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
   function loadUser() {
     try {
       currentUser = JSON.parse(localStorage.getItem(USER_KEY));
     } catch (e) {
       currentUser = null;
     }
-    if (!currentUser || !currentUser.name) currentUser = null;
+    if (!currentUser || !currentUser.name || !currentUser.email) currentUser = null;
   }
 
   function saveUser(user) {
     currentUser = user;
-    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
-    else localStorage.removeItem(USER_KEY);
+    if (user) {
+      localStorage.setItem(USER_KEY, JSON.stringify({
+        name: user.name,
+        email: user.email,
+        avatarId: user.avatarId || null
+      }));
+      const users = getUsers();
+      const idx = users.findIndex(u => u.email === user.email);
+      if (idx >= 0) {
+        users[idx].avatarId = user.avatarId || users[idx].avatarId || null;
+        saveUsers(users);
+      }
+    } else {
+      localStorage.removeItem(USER_KEY);
+    }
     updateAuthUI();
+  }
+
+  function registerUser({ name, email, password }) {
+    if (!name || !email || !password) throw new Error('Заполните все поля');
+    if (password.length < 6) throw new Error('Пароль должен быть не короче 6 символов');
+    const users = getUsers();
+    if (users.some(u => u.email === email)) throw new Error('Аккаунт с такой почтой уже существует');
+    const user = { name, email, password, avatarId: null };
+    users.push(user);
+    saveUsers(users);
+    saveUser(user);
+    return user;
+  }
+
+  function loginUser({ email, password }) {
+    const user = getUsers().find(u => u.email === email && u.password === password);
+    if (!user) throw new Error('Неверная почта или пароль');
+    saveUser(user);
+    return user;
   }
 
   function getInitials(name) {
@@ -1067,48 +1473,166 @@
       .toUpperCase();
   }
 
-  function updateAuthUI() {
-    if (currentUser) {
-      profileAvatar.textContent = getInitials(currentUser.name);
-      profileName.textContent = currentUser.name;
-      profileStatus.textContent = 'в сети';
-      profileInfo.classList.add('visible');
-      loginBtn.classList.add('hidden');
-      logoutBtn.classList.remove('hidden');
+  function getAvatarSvg(id) {
+    const found = AVATARS.find(a => a.id === id);
+    return found ? found.svg : null;
+  }
+
+  function renderProfileAvatar() {
+    if (!currentUser) {
+      profileAvatar.innerHTML = '?';
+      return;
+    }
+    const svg = getAvatarSvg(currentUser.avatarId);
+    if (svg) {
+      profileAvatar.innerHTML = svg;
     } else {
-      profileAvatar.textContent = '?';
-      profileName.textContent = 'Гость';
-      profileStatus.textContent = 'не авторизован';
-      profileInfo.classList.remove('visible');
-      loginBtn.classList.remove('hidden');
-      logoutBtn.classList.add('hidden');
+      profileAvatar.textContent = getInitials(currentUser.name);
     }
   }
 
+  function updateAuthUI() {
+    if (currentUser) {
+      profileName.textContent = currentUser.name;
+      profileChip.classList.add('visible');
+      loginBtn.classList.add('hidden');
+      logoutBtn.classList.remove('hidden');
+    } else {
+      profileName.textContent = 'Гость';
+      profileChip.classList.remove('visible');
+      loginBtn.classList.remove('hidden');
+      logoutBtn.classList.add('hidden');
+    }
+    renderProfileAvatar();
+  }
+
+  function openAvatarModal() {
+    if (!currentUser) return;
+    avatarGrid.innerHTML = '';
+    const maleLabel = document.createElement('div');
+    maleLabel.className = 'avatar-section-label';
+    maleLabel.textContent = 'Мужские';
+    avatarGrid.appendChild(maleLabel);
+    AVATARS.filter(a => a.gender === 'm').forEach(a => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'avatar-opt' + (currentUser.avatarId === a.id ? ' is-selected' : '');
+      btn.title = a.label;
+      btn.setAttribute('aria-label', a.label);
+      btn.innerHTML = a.svg;
+      btn.addEventListener('click', () => {
+        currentUser.avatarId = a.id;
+        saveUser(currentUser);
+        closeAvatarModal();
+      });
+      avatarGrid.appendChild(btn);
+    });
+    const femaleLabel = document.createElement('div');
+    femaleLabel.className = 'avatar-section-label';
+    femaleLabel.textContent = 'Женские';
+    avatarGrid.appendChild(femaleLabel);
+    AVATARS.filter(a => a.gender === 'f').forEach(a => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'avatar-opt' + (currentUser.avatarId === a.id ? ' is-selected' : '');
+      btn.title = a.label;
+      btn.setAttribute('aria-label', a.label);
+      btn.innerHTML = a.svg;
+      btn.addEventListener('click', () => {
+        currentUser.avatarId = a.id;
+        saveUser(currentUser);
+        closeAvatarModal();
+      });
+      avatarGrid.appendChild(btn);
+    });
+    avatarModal.classList.add('open');
+  }
+
+  function closeAvatarModal() {
+    avatarModal.classList.remove('open');
+  }
+
+  function showAuthError(message) {
+    if (!message) {
+      authError.textContent = '';
+      authError.classList.remove('visible');
+      return;
+    }
+    authError.textContent = message;
+    authError.classList.add('visible');
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const isRegister = mode === 'register';
+    authCard.classList.toggle('is-register', isRegister);
+    loginModalTitle.textContent = isRegister ? 'Регистрация' : 'Вход';
+    authSubtitle.textContent = isRegister
+      ? 'Создайте аккаунт и начните вести задачи'
+      : 'Войдите, чтобы открыть свои задачи';
+    authSubmitBtn.textContent = isRegister ? 'Создать аккаунт' : 'Войти';
+    authSwitchBtn.textContent = isRegister
+      ? 'Уже есть аккаунт, войти'
+      : 'Нет аккаунта, хочу создать';
+    loginNameInput.required = isRegister;
+    loginPasswordInput.autocomplete = isRegister ? 'new-password' : 'current-password';
+    showAuthError('');
+  }
+
   function openLoginModal() {
+    setAuthMode('login');
+    loginForm.reset();
     loginModal.classList.add('open');
-    loginNameInput.value = '';
-    setTimeout(() => loginNameInput.focus(), 50);
+    setTimeout(() => loginEmailInput.focus(), 50);
   }
 
   function closeLoginModal() {
     loginModal.classList.remove('open');
+    showAuthError('');
+  }
+
+  function openLogoutModal() {
+    logoutModal.classList.add('open');
+  }
+
+  function closeLogoutModal() {
+    logoutModal.classList.remove('open');
   }
 
   loginBtn.addEventListener('click', openLoginModal);
-  logoutBtn.addEventListener('click', () => {
-    if (confirm('Выйти из профиля?')) saveUser(null);
+  logoutBtn.addEventListener('click', openLogoutModal);
+  profileAvatar.addEventListener('click', openAvatarModal);
+  avatarCancelBtn.addEventListener('click', closeAvatarModal);
+  avatarModal.addEventListener('click', (e) => {
+    if (e.target === avatarModal) closeAvatarModal();
   });
   loginCancel.addEventListener('click', closeLoginModal);
+  authSwitchBtn.addEventListener('click', () => {
+    setAuthMode(authMode === 'login' ? 'register' : 'login');
+  });
   loginModal.addEventListener('click', (e) => {
     if (e.target === loginModal) closeLoginModal();
+  });
+  logoutModal.addEventListener('click', (e) => {
+    if (e.target === logoutModal) closeLogoutModal();
+  });
+  logoutCancelBtn.addEventListener('click', closeLogoutModal);
+  logoutConfirmBtn.addEventListener('click', () => {
+    saveUser(null);
+    closeLogoutModal();
   });
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = loginNameInput.value.trim();
-    if (!name) return;
-    saveUser({ name: name });
-    closeLoginModal();
+    const email = loginEmailInput.value.trim().toLowerCase();
+    const password = loginPasswordInput.value;
+    try {
+      if (authMode === 'register') registerUser({ name, email, password });
+      else loginUser({ email, password });
+      closeLoginModal();
+    } catch (err) {
+      showAuthError(err.message);
+    }
   });
 
   // ============================================================
@@ -1227,6 +1751,8 @@
     if (e.key !== 'Escape') return;
     if (priorityModal.classList.contains('open')) closePriorityModal();
     if (loginModal.classList.contains('open')) closeLoginModal();
+    if (logoutModal.classList.contains('open')) closeLogoutModal();
+    if (avatarModal.classList.contains('open')) closeAvatarModal();
     if (premiumModal.classList.contains('open')) closePremiumModal();
   });
 
@@ -1297,7 +1823,6 @@
   }
 
   donateBtn.addEventListener('click', openDonate);
-  floatingDonate.addEventListener('click', openDonate);
   premiumConfirmBtn.addEventListener('click', activatePremium);
   premiumCancelBtn.addEventListener('click', closePremiumModal);
   premiumModal.addEventListener('click', (e) => {
@@ -1335,15 +1860,6 @@
   loadUser();
   loadData();
   updateUI();
-
-  // ============================================================
-  // 10. ПЛАВАЮЩАЯ КНОПКА (только мобильные)
-  // ============================================================
-  function checkFloatingButton() {
-    floatingDonate.style.display = window.innerWidth <= 600 ? 'flex' : 'none';
-  }
-  window.addEventListener('resize', checkFloatingButton);
-  checkFloatingButton();
 </script>
 </body>
 </html>
