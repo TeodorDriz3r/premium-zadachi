@@ -1406,9 +1406,26 @@
   }
 
   function savePremium(status) {
-    premium = status;
-    localStorage.setItem(PREMIUM_KEY, String(status));
+    premium = !!status;
+    localStorage.setItem(PREMIUM_KEY, premium ? 'true' : 'false');
     updateUI();
+  }
+
+  function applyPremiumUnlock(showThanks) {
+    savePremium(true);
+    if (showThanks) {
+      const note = document.createElement('div');
+      note.className = 'modal-overlay auth-overlay open';
+      note.innerHTML =
+        '<div class="confirm-modal">' +
+        '<div class="modal-head"><h2>Премиум активен</h2></div>' +
+        '<div class="confirm-text">Спасибо за поддержку! Замочки сняты, задач можно добавлять сколько угодно, удаление доступно.</div>' +
+        '<div class="confirm-foot"><button type="button" class="btn-auth btn-login" id="premiumThanksOk">Отлично</button></div>' +
+        '</div>';
+      document.body.appendChild(note);
+      note.querySelector('#premiumThanksOk').addEventListener('click', () => note.remove());
+      note.addEventListener('click', (e) => { if (e.target === note) note.remove(); });
+    }
   }
 
   // ============================================================
@@ -1505,6 +1522,9 @@
   function updateUI() {
     render();
     updateAuthUI();
+    if (donateBtn) {
+      donateBtn.style.display = premium ? 'none' : '';
+    }
   }
 
   // ============================================================
@@ -1988,7 +2008,22 @@
 
   loadUser();
   loadData();
-  updateUI();
+
+  // После оплаты: ?premium=1 или флаг в sessionStorage
+  const urlParams = new URLSearchParams(window.location.search);
+  const paidFlag = sessionStorage.getItem('premiumTasks_paid') === '1';
+  if (urlParams.get('premium') === '1' || paidFlag || localStorage.getItem(PREMIUM_KEY) === 'true') {
+    const justPaid = urlParams.get('premium') === '1' || paidFlag;
+    sessionStorage.removeItem('premiumTasks_paid');
+    if (urlParams.has('premium')) {
+      urlParams.delete('premium');
+      const clean = window.location.pathname + (urlParams.toString() ? '?' + urlParams.toString() : '') + window.location.hash;
+      history.replaceState({}, '', clean);
+    }
+    applyPremiumUnlock(justPaid);
+  } else {
+    updateUI();
+  }
 </script>
 <script src="js/tooltip.js"></script>
 </body>

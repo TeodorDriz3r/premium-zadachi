@@ -263,6 +263,7 @@
         payStatus.classList.add('visible');
         setTimeout(() => {
           localStorage.setItem(PREMIUM_KEY, 'true');
+          sessionStorage.setItem('premiumTasks_paid', '1');
           sessionStorage.removeItem(ORDER_KEY);
           payStatus.textContent = 'Оплата прошла! Открываем премиум…';
           setTimeout(() => {
