@@ -40,31 +40,17 @@
       align-items: center;
       gap: 10px;
     }
-    .profile-chip {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      background: #f6eadf;
-      border-radius: 999px;
-      padding: 6px 14px 6px 6px;
-      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
-    }
-    body.dark .profile-chip {
-      background: #2b2621;
-      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
-    }
-    .profile-chip.visible { display: flex; }
     .profile-avatar {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: #f6eadf;
       color: #1e2330;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
       flex-shrink: 0;
       box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa;
       border: none;
@@ -74,6 +60,7 @@
       font-family: inherit;
       transition: transform 0.2s ease;
     }
+    .profile-avatar.visible { display: flex; }
     .profile-avatar:hover { transform: scale(1.05); }
     .profile-avatar img,
     .profile-avatar svg {
@@ -87,16 +74,6 @@
       color: #f4ebe3;
       box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e;
     }
-    .profile-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #1e2330;
-      white-space: nowrap;
-      max-width: 140px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    body.dark .profile-name { color: #f4ebe3; }
     .btn-auth {
       display: inline-flex;
       align-items: center;
@@ -1036,10 +1013,7 @@
 <!-- ВЕРХНЯЯ ПАНЕЛЬ ПРОФИЛЯ -->
 <header class="top-bar">
   <div class="profile-panel">
-    <div class="profile-chip" id="profileChip">
-      <button type="button" class="profile-avatar" id="profileAvatar" title="Выбрать аватар" aria-label="Выбрать аватар">?</button>
-      <span class="profile-name" id="profileName">Гость</span>
-    </div>
+    <button type="button" class="profile-avatar" id="profileAvatar" title="Выбрать аватар" aria-label="Выбрать аватар">?</button>
     <button type="button" class="btn-auth btn-login" id="loginBtn">Войти</button>
     <button type="button" class="btn-auth btn-logout hidden" id="logoutBtn">Выйти</button>
   </div>
@@ -1261,9 +1235,7 @@
   const loginCancel = document.getElementById('loginCancel');
   const logoutCancelBtn = document.getElementById('logoutCancelBtn');
   const logoutConfirmBtn = document.getElementById('logoutConfirmBtn');
-  const profileChip = document.getElementById('profileChip');
   const profileAvatar = document.getElementById('profileAvatar');
-  const profileName = document.getElementById('profileName');
   const loginModalTitle = document.getElementById('loginModalTitle');
 
   const AVATARS = [
@@ -1493,13 +1465,11 @@
 
   function updateAuthUI() {
     if (currentUser) {
-      profileName.textContent = currentUser.name;
-      profileChip.classList.add('visible');
+      profileAvatar.classList.add('visible');
       loginBtn.classList.add('hidden');
       logoutBtn.classList.remove('hidden');
     } else {
-      profileName.textContent = 'Гость';
-      profileChip.classList.remove('visible');
+      profileAvatar.classList.remove('visible');
       loginBtn.classList.remove('hidden');
       logoutBtn.classList.add('hidden');
     }
