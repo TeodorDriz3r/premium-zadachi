@@ -1645,14 +1645,23 @@
   }
 
   function addTask() {
-    const text = taskInput.value.trim();
-    if (!text) return;
     if (!premium && tasks.length >= MAX_FREE_TASKS) {
       openPremiumModal('limit');
       return;
     }
+    const text = taskInput.value.trim();
+    if (!text) return;
     openPriorityModal(text);
   }
+
+  addBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (addBtn.classList.contains('is-limit')) {
+      openPremiumModal('limit');
+      return;
+    }
+    addTask();
+  });
 
   function confirmTaskWithPriority(priority) {
     if (!pendingTaskText) return;
@@ -1848,8 +1857,6 @@
   taskInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') addTask();
   });
-
-  addBtn.addEventListener('click', addTask);
 
   // ============================================================
   // 9. ИНИЦИАЛИЗАЦИЯ
