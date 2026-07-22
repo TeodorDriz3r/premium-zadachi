@@ -457,25 +457,34 @@
     .actions {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .actions button {
       background: transparent;
-      border: none;
+      border: 1px solid #e2d6c9;
       color: #6e7267;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       transition: 0.2s;
-      padding: 4px 8px;
+      padding: 5px 12px;
       border-radius: 60px;
+      font-family: inherit;
+      font-weight: 600;
     }
     body.dark .actions button {
       color: #b5aa9e;
+      border-color: #4a433b;
     }
     .actions button:hover {
       background: #f0e4d8;
     }
     body.dark .actions button:hover {
       background: #4a433b;
+    }
+    .actions button.active {
+      background: #e9812d;
+      border-color: #e9812d;
+      color: #fff;
     }
 
     /* ----- МОДАЛКА ПРИОРИТЕТА ----- */
@@ -1097,7 +1106,8 @@
         <button data-filter="completed">Выполненные <span class="count" id="doneCount">0</span></button>
       </div>
       <div class="actions">
-        <button id="sortByDate">По дате</button>
+        <button type="button" id="sortDateTop" title="Сверху вниз: от ранних к поздним">Дата сверху</button>
+        <button type="button" id="sortDateBottom" title="Снизу вверх: от поздних к ранним">Дата снизу</button>
       </div>
     </div>
   </div>
@@ -1240,7 +1250,8 @@
   const clearBtn = document.getElementById('clearTasks');
   const statusBtns = document.querySelectorAll('.status-filters button');
   const priorityBtns = document.querySelectorAll('.priority-filters button');
-  const sortBtn = document.getElementById('sortByDate');
+  const sortDateTopBtn = document.getElementById('sortDateTop');
+  const sortDateBottomBtn = document.getElementById('sortDateBottom');
   const donateBtn = document.getElementById('donateBtn');
   const premiumModal = document.getElementById('premiumModal');
   const premiumModalTitle = document.getElementById('premiumModalTitle');
@@ -1731,9 +1742,18 @@
     render();
   }
 
-  function sortByDate() {
-    tasks.sort((a, b) => a.createdAt - b.createdAt);
+  let dateSort = null; // 'asc' | 'desc' | null
+
+  function sortByDate(direction) {
+    dateSort = direction;
+    if (direction === 'asc') {
+      tasks.sort((a, b) => a.createdAt - b.createdAt);
+    } else {
+      tasks.sort((a, b) => b.createdAt - a.createdAt);
+    }
     saveTasks();
+    sortDateTopBtn.classList.toggle('active', direction === 'asc');
+    sortDateBottomBtn.classList.toggle('active', direction === 'desc');
     render();
   }
 
@@ -1875,7 +1895,8 @@
     }
   });
 
-  sortBtn.addEventListener('click', sortByDate);
+  sortDateTopBtn.addEventListener('click', () => sortByDate('asc'));
+  sortDateBottomBtn.addEventListener('click', () => sortByDate('desc'));
 
   taskInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') addTask();
