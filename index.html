@@ -871,6 +871,76 @@
     body.dark .avatar-section-label { color: #b5aa9e; }
     .avatar-modal .confirm-foot { margin-top: 1.1rem; }
 
+    /* ----- ПОДСКАЗКИ КАК В БЛОКНОТЕ ----- */
+    .site-tooltip {
+      position: fixed;
+      z-index: 300;
+      max-width: min(260px, calc(100vw - 16px));
+      padding: 0.55rem 0.9rem;
+      border-radius: 16px;
+      background: #f6eadf;
+      color: #1e2330;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 3px 3px 8px #d8cec4, -3px -3px 8px #fffffa, 0 16px 40px rgba(30, 35, 48, 0.1);
+      font-family: 'Comfortaa', system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    body.dark .site-tooltip {
+      background: #2b2621;
+      color: #f4ebe3;
+      border-color: rgba(255, 255, 255, 0.06);
+      box-shadow: 4px 4px 10px #1c1814, -3px -3px 8px #3a342e, 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .site-tooltip.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .site-tooltip.is-below {
+      transform: translateY(-4px);
+    }
+    .site-tooltip.is-below.is-visible {
+      transform: translateY(0);
+    }
+    .site-tooltip::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 10px;
+      height: 10px;
+      background: #f6eadf;
+      border-right: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.12);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    body.dark .site-tooltip::after {
+      background: #2b2621;
+      border-right-color: rgba(255, 255, 255, 0.06);
+      border-bottom-color: rgba(255, 255, 255, 0.06);
+    }
+    .site-tooltip.is-below::after {
+      top: -5px;
+      bottom: auto;
+      border-right: none;
+      border-bottom: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.12);
+    }
+    body.dark .site-tooltip.is-below::after {
+      border-left-color: rgba(255, 255, 255, 0.06);
+      border-top-color: rgba(255, 255, 255, 0.06);
+    }
+
     /* ----- МОДАЛКА ПРЕМИУМ-ПРЕДЛОЖЕНИЯ ----- */
     .modal.premium-modal {
       text-align: center;
@@ -1040,9 +1110,9 @@
 <!-- ВЕРХНЯЯ ПАНЕЛЬ ПРОФИЛЯ -->
 <header class="top-bar">
   <div class="profile-panel">
-    <button type="button" class="profile-avatar" id="profileAvatar" title="Выбрать аватар" aria-label="Выбрать аватар">?</button>
-    <button type="button" class="btn-auth btn-login" id="loginBtn">Войти</button>
-    <button type="button" class="btn-auth btn-logout hidden" id="logoutBtn">Выйти</button>
+    <button type="button" class="profile-avatar" id="profileAvatar" data-tooltip="Выбрать аватар" aria-label="Выбрать аватар">?</button>
+    <button type="button" class="btn-auth btn-login" id="loginBtn" data-tooltip="Войти в профиль">Войти</button>
+    <button type="button" class="btn-auth btn-logout hidden" id="logoutBtn" data-tooltip="Выйти из профиля">Выйти</button>
   </div>
 </header>
 
@@ -1052,12 +1122,12 @@
   <div class="header">
     <h1>Задачи</h1>
     <div class="header-actions">
-      <button class="btn-icon" id="donateBtn" title="Поддержать" aria-label="Поддержать">
+      <button class="btn-icon" id="donateBtn" data-tooltip="Поддержать" aria-label="Поддержать">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 20s-7-4.35-7-9.2A3.8 3.8 0 0 1 12 8.2 3.8 3.8 0 0 1 19 10.8C19 15.65 12 20 12 20z" fill="currentColor" opacity="0.92"/>
         </svg>
       </button>
-      <button class="btn-icon" id="themeToggle" title="Тёмная тема" aria-label="Тёмная тема">
+      <button class="btn-icon" id="themeToggle" data-tooltip="Тёмная тема" aria-label="Тёмная тема">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M20.15 14.1A7.45 7.45 0 0 1 9.9 3.85 8.5 8.5 0 1 0 20.15 14.1z" fill="currentColor"/>
         </svg>
@@ -1075,7 +1145,7 @@
           </g>
         </svg>
       </button>
-      <button class="btn-icon" id="clearTasks" title="Очистить выполненные" aria-label="Очистить выполненные">
+      <button class="btn-icon" id="clearTasks" data-tooltip="Очистить выполненные" aria-label="Очистить выполненные">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
@@ -1086,7 +1156,7 @@
   <!-- ДОБАВЛЕНИЕ -->
   <div class="add-task">
     <input type="text" id="taskInput" placeholder="Что нужно сделать?" maxlength="120" autofocus>
-    <button id="addBtn" type="button">Добавить</button>
+    <button id="addBtn" type="button" data-tooltip="Добавить задачу">Добавить</button>
   </div>
 
   <!-- СПИСОК -->
@@ -1095,19 +1165,19 @@
   <!-- ИНСТРУМЕНТЫ -->
   <div class="toolbar">
     <div class="filters priority-filters" id="priorityFilters">
-      <button data-priority="low">Не важно <span class="count" id="lowCount">0</span></button>
-      <button data-priority="normal">Важно <span class="count" id="normalCount">0</span></button>
-      <button data-priority="high">Очень важно! <span class="count" id="highCount">0</span></button>
+      <button data-priority="low" data-tooltip="Показать неважные задачи">Не важно <span class="count" id="lowCount">0</span></button>
+      <button data-priority="normal" data-tooltip="Показать важные задачи">Важно <span class="count" id="normalCount">0</span></button>
+      <button data-priority="high" data-tooltip="Показать самые важные задачи">Очень важно! <span class="count" id="highCount">0</span></button>
     </div>
     <div class="toolbar-row">
       <div class="filters status-filters">
-        <button class="active" data-filter="all">Все <span class="count" id="totalCount">0</span></button>
-        <button data-filter="active">Активные <span class="count" id="activeCount">0</span></button>
-        <button data-filter="completed">Выполненные <span class="count" id="doneCount">0</span></button>
+        <button class="active" data-filter="all" data-tooltip="Все задачи">Все <span class="count" id="totalCount">0</span></button>
+        <button data-filter="active" data-tooltip="Только активные">Активные <span class="count" id="activeCount">0</span></button>
+        <button data-filter="completed" data-tooltip="Только выполненные">Выполненные <span class="count" id="doneCount">0</span></button>
       </div>
       <div class="actions">
-        <button type="button" id="sortDateTop" title="Сверху вниз: от ранних к поздним">Дата сверху</button>
-        <button type="button" id="sortDateBottom" title="Снизу вверх: от поздних к ранним">Дата снизу</button>
+        <button type="button" id="sortDateTop" data-tooltip="Сверху вниз: от ранних к поздним">Дата сверху</button>
+        <button type="button" id="sortDateBottom" data-tooltip="Снизу вверх: от поздних к ранним">Дата снизу</button>
       </div>
     </div>
   </div>
@@ -1379,7 +1449,8 @@
       const del = document.createElement('button');
       del.className = 'task-delete' + (premium ? '' : ' locked');
       del.innerHTML = premium ? '✕' : '🔒';
-      del.title = premium ? 'Удалить' : 'Удаление доступно в премиум';
+      del.setAttribute('data-tooltip', premium ? 'Удалить' : 'Удаление доступно в премиум');
+      del.setAttribute('aria-label', premium ? 'Удалить' : 'Удаление в премиум');
       del.addEventListener('click', () => deleteTask(task.id));
 
       li.append(check, text, badge, del);
@@ -1420,12 +1491,14 @@
     addBtn.classList.toggle('is-limit', !canAdd);
     if (canAdd) {
       addBtn.textContent = 'Добавить';
+      addBtn.setAttribute('data-tooltip', 'Добавить задачу');
     } else {
       addBtn.innerHTML =
         '<svg class="limit-heart" viewBox="0 0 24 24" aria-hidden="true">' +
         '<path d="M12 20s-7-4.35-7-9.2A3.8 3.8 0 0 1 12 8.2 3.8 3.8 0 0 1 19 10.8C19 15.65 12 20 12 20z"/>' +
         '</svg>' +
         '<span>Лимит</span>';
+      addBtn.setAttribute('data-tooltip', 'Лимит задач — поддержать проект');
     }
   }
 
@@ -1810,6 +1883,8 @@
     document.body.classList.toggle('dark');
     const isDark = document.body.classList.contains('dark');
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    themeToggle.setAttribute('data-tooltip', isDark ? 'Светлая тема' : 'Тёмная тема');
+    themeToggle.setAttribute('aria-label', isDark ? 'Светлая тема' : 'Тёмная тема');
     updateUI();
   });
 
@@ -1907,11 +1982,14 @@
   // ============================================================
   if (localStorage.getItem('theme') === 'dark') {
     document.body.classList.add('dark');
+    themeToggle.setAttribute('data-tooltip', 'Светлая тема');
+    themeToggle.setAttribute('aria-label', 'Светлая тема');
   }
 
   loadUser();
   loadData();
   updateUI();
 </script>
+<script src="js/tooltip.js"></script>
 </body>
 </html>
